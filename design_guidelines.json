@@ -1,0 +1,204 @@
+{
+  "design_system": {
+    "identity": {
+      "brand_name": "Mimosaa",
+      "tone": "Elegant, Accessible Luxury, Feminine, Trustworthy",
+      "archetype": "Jewel & Luxury (Adapted for Light Theme)",
+      "design_principles": [
+        "Fusion over Imitation: Mix classic serif elegance with modern clean layouts",
+        "Emotion First: Every interaction should feel like opening a jewelry box",
+        "Content is King: The jewelry is the hero; UI is the velvet cushion",
+        "Negative Space: Generous padding to let products breathe"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "heading": "Playfair Display, serif",
+        "body": "Manrope, sans-serif",
+        "accent": "Cormorant Garamond, serif"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-medium tracking-tight leading-tight",
+        "h2": "text-4xl md:text-5xl font-normal tracking-tight",
+        "h3": "text-2xl md:text-3xl font-normal",
+        "body_large": "text-lg md:text-xl leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm tracking-widest uppercase"
+      },
+      "imports": [
+        "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');"
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#4A1D96",
+          "foreground": "#FFFFFF",
+          "50": "#F3EBFD",
+          "100": "#E0CFF9",
+          "200": "#C6A3F2",
+          "300": "#A873EA",
+          "400": "#8B46E0",
+          "500": "#6D28D9",
+          "600": "#5B21B6",
+          "700": "#4A1D96",
+          "800": "#3C1879",
+          "900": "#321564"
+        },
+        "secondary": {
+          "DEFAULT": "#D4AF37",
+          "foreground": "#1A1A1A",
+          "50": "#FCF9E8",
+          "100": "#F8F1C8",
+          "200": "#F0E298",
+          "300": "#E8D268",
+          "400": "#DFC345",
+          "500": "#D4AF37",
+          "600": "#AA8C2C",
+          "700": "#806921",
+          "800": "#554616",
+          "900": "#2B230B"
+        },
+        "background": "#F9F9F7",
+        "foreground": "#1A1A1A",
+        "muted": "#F2F0EB",
+        "muted_foreground": "#666055",
+        "border": "#E6E2D6",
+        "card": "#FFFFFF"
+      },
+      "usage": {
+        "primary_action": "bg-primary text-white hover:bg-primary/90",
+        "secondary_action": "bg-white border border-secondary text-primary hover:bg-secondary/10",
+        "accent_text": "text-secondary",
+        "body_bg": "bg-[#F9F9F7]"
+      }
+    },
+    "spacing": {
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "section_padding": "py-16 md:py-24 lg:py-32",
+      "element_gap": "gap-6 md:gap-8 lg:gap-12"
+    },
+    "visual_enhancers": {
+      "radius": "rounded-xl",
+      "shadows": {
+        "card": "shadow-[0_4px_20px_-2px_rgba(0,0,0,0.05)]",
+        "hover": "shadow-[0_10px_40px_-10px_rgba(74,29,150,0.1)]",
+        "dropdown": "shadow-xl border border-white/20"
+      },
+      "glassmorphism": "bg-white/80 backdrop-blur-md border-b border-white/20",
+      "gradients": {
+        "hero_overlay": "bg-gradient-to-t from-black/40 via-transparent to-transparent",
+        "gold_shimmer": "bg-gradient-to-r from-transparent via-white/40 to-transparent"
+      }
+    }
+  },
+  "layout_strategies": {
+    "grid_system": {
+      "homepage_categories": {
+        "type": "Bento Grid (Tetris Mode)",
+        "classes": "grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 h-auto md:h-[600px]",
+        "items": [
+          { "label": "Necklaces", "span": "col-span-1 md:col-span-6 row-span-2", "type": "Hero" },
+          { "label": "Earrings", "span": "col-span-1 md:col-span-3 row-span-1", "type": "Square" },
+          { "label": "Rings", "span": "col-span-1 md:col-span-3 row-span-1", "type": "Square" },
+          { "label": "Bracelets", "span": "col-span-1 md:col-span-6 row-span-1", "type": "Wide" }
+        ]
+      },
+      "product_list": {
+        "type": "Masonry-ish",
+        "classes": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"
+      }
+    },
+    "navigation": {
+      "style": "Sticky Glassmorphism",
+      "elements": ["Logo (Left)", "Links (Center)", "Icons: Search, Wishlist, Cart (Right)"]
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "h-12 px-8 rounded-full bg-primary text-white font-medium tracking-wide transition-all hover:scale-105 hover:shadow-lg",
+      "secondary": "h-12 px-8 rounded-full bg-transparent border border-primary text-primary font-medium tracking-wide hover:bg-primary/5"
+    },
+    "cards": {
+      "product": {
+        "wrapper": "group relative cursor-pointer",
+        "image_container": "aspect-[3/4] overflow-hidden rounded-lg bg-gray-100",
+        "image": "h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110",
+        "info": "mt-4 flex justify-between items-start",
+        "title": "text-lg font-medium text-gray-900 font-serif",
+        "price": "text-sm font-medium text-gray-500"
+      }
+    },
+    "inputs": {
+      "style": "h-12 rounded-lg border-gray-200 bg-white focus:border-primary focus:ring-primary/20"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero": {
+        "url": "https://images.pexels.com/photos/33989223/pexels-photo-33989223.jpeg",
+        "alt": "Elegant woman wearing gold jewelry",
+        "position": "center 20%"
+      },
+      "categories": {
+        "necklaces": "https://images.pexels.com/photos/22944863/pexels-photo-22944863.jpeg",
+        "earrings": "https://images.pexels.com/photos/33989229/pexels-photo-33989229.jpeg",
+        "bracelets": "https://images.pexels.com/photos/12194299/pexels-photo-12194299.jpeg",
+        "rings": "https://images.pexels.com/photos/94843/pexels-photo-94843.jpeg"
+      },
+      "backgrounds": {
+        "texture": "https://images.pexels.com/photos/29502436/pexels-photo-29502436.jpeg"
+      },
+      "logo": "https://customer-assets.emergentagent.com/job_b938b58b-9b95-4ad3-8e44-79c2720c38fa/artifacts/igxpsds5_Screenshot%202026-01-21%20at%209.20.30%E2%80%AFPM.png"
+    },
+    "icons": "lucide-react"
+  },
+  "motion": {
+    "libraries": ["framer-motion", "lenis"],
+    "animations": {
+      "fade_up": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "transition": { "duration": 0.5, "ease": "easeOut" }
+      },
+      "stagger": {
+        "container": {
+          "hidden": { "opacity": 0 },
+          "show": {
+            "opacity": 1,
+            "transition": { "staggerChildren": 0.1 }
+          }
+        }
+      }
+    }
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "Install dependencies: npm install framer-motion @studio-freight/lenis lucide-react sonner clsx tailwind-merge",
+      "Configure Tailwind: Update tailwind.config.js with the specific color palette provided above.",
+      "Add Fonts: Add the Google Fonts import to index.css."
+    ],
+    "implementation_rules": [
+      "Use the 'Bento Grid' layout for the homepage categories section.",
+      "Ensure the 'Playfair Display' font is used for all Headings (h1-h3).",
+      "Use 'Manrope' for all body text.",
+      "Implement smooth scrolling using Lenis in the root layout.",
+      "Do NOT use default Shadcn buttons; override them with the 'pill-shaped' styles defined in components.",
+      "Ensure the primary color is #4A1D96 (Royal Purple) and secondary is #D4AF37 (Gold).",
+      "Use the provided image URLs for the respective sections. Do not use placeholders."
+    ],
+    "universal_guidelines": [
+      "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+      "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+      "Create depth through layered design elements with z-index hierarchy",
+      "Use glass-morphism effects with backdrop filters (12-24px blur)",
+      "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms.",
+      "You MUST NOT center align the app container.",
+      "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+      "NEVER: use AI assistant Emoji characters like 🤖🧠 etc for icons.",
+      "Every interaction needs micro-animations - hover states, transitions, parallax effects.",
+      "Use 2-3x more spacing than feels comfortable.",
+      "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary."
+    ]
+  }
+}

@@ -16,11 +16,22 @@ export default function Cart() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) {
-      navigate("/login");
-      return;
+    // Check for guest cart first
+    const guestCart = localStorage.getItem('guestCart');
+    
+    if (guestCart) {
+      // Load guest cart
+      const items = JSON.parse(guestCart);
+      setCart({ items });
+      setIsGuest(true);
+      setLoading(false);
+    } else if (user) {
+      // Logged in user - fetch cart from API
+      fetchCart();
+    } else {
+      // No cart at all
+      setLoading(false);
     }
-    fetchCart();
   }, [user]);
 
   const fetchCart = async () => {

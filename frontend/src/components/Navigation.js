@@ -101,6 +101,13 @@ export default function Navigation({ cartCount = 0 }) {
               Rings
             </Link>
             <Link
+              to="/gifting"
+              className="text-sm font-medium tracking-wide hover:text-primary transition-colors"
+              data-testid="nav-gifting-link"
+            >
+              Gifting
+            </Link>
+            <Link
               to="/about"
               className="text-sm font-medium tracking-wide hover:text-primary transition-colors"
               data-testid="nav-about-link"
@@ -184,13 +191,22 @@ export default function Navigation({ cartCount = 0 }) {
                 </div>
               </>
             ) : (
-              <Link
-                to="/login"
-                className="px-6 py-2 rounded-full bg-primary text-white font-medium text-sm hover:scale-105 transition-transform"
-                data-testid="login-button"
-              >
-                Login
-              </Link>
+              <>
+                <Link
+                  to="/cart"
+                  className="p-2 hover:bg-gray-100 rounded-full transition-colors relative"
+                  data-testid="cart-icon-link"
+                >
+                  <ShoppingCart className="w-5 h-5" />
+                </Link>
+                <Link
+                  to="/login"
+                  className="px-6 py-2 rounded-full bg-primary text-white font-medium text-sm hover:scale-105 transition-transform"
+                  data-testid="login-button"
+                >
+                  Login
+                </Link>
+              </>
             )}
           </div>
         </div>

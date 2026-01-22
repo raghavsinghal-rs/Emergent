@@ -62,10 +62,14 @@ export default function Cart() {
           }
           localStorage.setItem('guestCart', JSON.stringify(guestCart));
           setCart({ items: guestCart });
+          // Trigger cart update event
+          window.dispatchEvent(new Event('cartUpdated'));
         }
       } else {
         await axios.put(`${API}/cart/${productId}?quantity=${quantity}`);
         fetchCart();
+        // Trigger cart update event
+        window.dispatchEvent(new Event('cartUpdated'));
       }
     } catch (error) {
       console.error("Failed to update cart", error);
@@ -82,10 +86,14 @@ export default function Cart() {
         localStorage.setItem('guestCart', JSON.stringify(guestCart));
         setCart({ items: guestCart });
         toast.success("Item removed from cart");
+        // Trigger cart update event
+        window.dispatchEvent(new Event('cartUpdated'));
       } else {
         await axios.delete(`${API}/cart/${productId}`);
         toast.success("Item removed from cart");
         fetchCart();
+        // Trigger cart update event
+        window.dispatchEvent(new Event('cartUpdated'));
       }
     } catch (error) {
       console.error("Failed to remove item", error);

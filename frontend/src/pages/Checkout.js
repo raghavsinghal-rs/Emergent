@@ -112,8 +112,9 @@ export default function Checkout() {
       
       toast.success("Order placed successfully!");
       
-      // Clear guest checkout data
+      // Clear guest checkout and guest cart data
       localStorage.removeItem('guestCheckout');
+      localStorage.removeItem('guestCart');
       
       // Redirect based on user status
       if (isGuest) {

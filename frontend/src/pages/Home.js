@@ -11,6 +11,7 @@ const API = `${BACKEND_URL}/api`;
 export default function Home() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchFeaturedProducts();

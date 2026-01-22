@@ -25,20 +25,30 @@ export default function Checkout() {
   });
 
   useEffect(() => {
-    // Check for guest checkout data
+    // Check for guest checkout data (from Buy Now)
     const guestCheckoutData = localStorage.getItem('guestCheckout');
     
     if (guestCheckoutData) {
-      // Guest checkout flow
+      // Guest checkout flow from Buy Now
       const data = JSON.parse(guestCheckoutData);
       setCart(data);
       setIsGuest(true);
-    } else if (user) {
-      // Logged in user - fetch cart
-      fetchCart();
     } else {
-      // No cart and not logged in
-      navigate('/login');
+      // Check for guest cart
+      const guestCart = localStorage.getItem('guestCart');
+      
+      if (guestCart) {
+        // Load guest cart
+        const items = JSON.parse(guestCart);
+        setCart({ items });
+        setIsGuest(true);
+      } else if (user) {
+        // Logged in user - fetch cart
+        fetchCart();
+      } else {
+        // No cart and not logged in
+        navigate('/products');
+      }
     }
   }, [user]);
 

@@ -200,6 +200,45 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
+                <div className="mt-3 flex space-x-2">
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const checkoutData = {
+                        items: [{ product: product, quantity: 1 }],
+                        total: product.price
+                      };
+                      localStorage.setItem('guestCheckout', JSON.stringify(checkoutData));
+                      navigate('/checkout');
+                    }}
+                    className="flex-1 py-2 px-3 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors"
+                  >
+                    Buy Now
+                  </button>
+                  <button
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      const token = localStorage.getItem('token');
+                      if (!token) {
+                        toast.error('Please login to add to cart');
+                        navigate('/login');
+                        return;
+                      }
+                      try {
+                        await axios.post(`${API}/cart`, {
+                          product_id: product.id,
+                          quantity: 1,
+                        });
+                        toast.success('Added to cart!');
+                      } catch (error) {
+                        toast.error('Failed to add to cart');
+                      }
+                    }}
+                    className="flex-1 py-2 px-3 rounded-lg border border-primary text-primary text-sm font-medium hover:bg-primary/5 transition-colors"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
               </motion.div>
             ))}
           </div>

@@ -46,6 +46,9 @@ export default function Home() {
     }
     
     localStorage.setItem('guestCart', JSON.stringify(guestCart));
+    
+    // Trigger cart update event
+    window.dispatchEvent(new Event('cartUpdated'));
   };
 
   const categories = [

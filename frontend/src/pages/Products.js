@@ -58,6 +58,26 @@ export default function Products() {
 
   const categories = ["necklaces", "earrings", "bracelets", "rings"];
 
+  const handleAddToCart = async (product) => {
+    // Get existing guest cart or create new
+    let guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+    
+    // Check if product already in cart
+    const existingIndex = guestCart.findIndex(item => item.product.id === product.id);
+    
+    if (existingIndex > -1) {
+      // Increase quantity
+      guestCart[existingIndex].quantity += 1;
+      toast.success('Quantity updated in cart!');
+    } else {
+      // Add new item
+      guestCart.push({ product, quantity: 1 });
+      toast.success('Added to cart!');
+    }
+    
+    localStorage.setItem('guestCart', JSON.stringify(guestCart));
+  };
+
   return (
     <div className="min-h-screen pt-20" data-testid="products-page">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

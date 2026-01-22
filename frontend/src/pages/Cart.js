@@ -14,6 +14,7 @@ export default function Cart() {
   const navigate = useNavigate();
   const [cart, setCart] = useState({ items: [] });
   const [loading, setLoading] = useState(true);
+  const [isGuest, setIsGuest] = useState(false);
 
   useEffect(() => {
     // Check for guest cart first

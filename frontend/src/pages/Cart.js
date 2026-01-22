@@ -49,8 +49,24 @@ export default function Cart() {
 
   const updateQuantity = async (productId, quantity) => {
     try {
-      await axios.put(`${API}/cart/${productId}?quantity=${quantity}`);
-      fetchCart();
+      if (isGuest) {
+        // Update guest cart in localStorage
+        let guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+        const itemIndex = guestCart.findIndex(item => item.product.id === productId);
+        
+        if (itemIndex > -1) {
+          if (quantity <= 0) {
+            guestCart.splice(itemIndex, 1);
+          } else {
+            guestCart[itemIndex].quantity = quantity;
+          }
+          localStorage.setItem('guestCart', JSON.stringify(guestCart));
+          setCart({ items: guestCart });
+        }
+      } else {
+        await axios.put(`${API}/cart/${productId}?quantity=${quantity}`);
+        fetchCart();
+      }
     } catch (error) {
       console.error("Failed to update cart", error);
       toast.error("Failed to update cart");
@@ -59,9 +75,18 @@ export default function Cart() {
 
   const removeItem = async (productId) => {
     try {
-      await axios.delete(`${API}/cart/${productId}`);
-      toast.success("Item removed from cart");
-      fetchCart();
+      if (isGuest) {
+        // Remove from guest cart
+        let guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+        guestCart = guestCart.filter(item => item.product.id !== productId);
+        localStorage.setItem('guestCart', JSON.stringify(guestCart));
+        setCart({ items: guestCart });
+        toast.success("Item removed from cart");
+      } else {
+        await axios.delete(`${API}/cart/${productId}`);
+        toast.success("Item removed from cart");
+        fetchCart();
+      }
     } catch (error) {
       console.error("Failed to remove item", error);
       toast.error("Failed to remove item");

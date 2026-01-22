@@ -267,23 +267,9 @@ export default function Products() {
                         Buy Now
                       </button>
                       <button
-                        onClick={async (e) => {
+                        onClick={(e) => {
                           e.preventDefault();
-                          const token = localStorage.getItem('token');
-                          if (!token) {
-                            toast.error('Please login to add to cart');
-                            navigate('/login');
-                            return;
-                          }
-                          try {
-                            await axios.post(`${API}/cart`, {
-                              product_id: product.id,
-                              quantity: 1,
-                            });
-                            toast.success('Added to cart!');
-                          } catch (error) {
-                            toast.error('Failed to add to cart');
-                          }
+                          handleAddToCart(product);
                         }}
                         className="flex-1 py-2 px-3 rounded-lg border border-primary text-primary text-sm font-medium hover:bg-primary/5 transition-colors"
                       >

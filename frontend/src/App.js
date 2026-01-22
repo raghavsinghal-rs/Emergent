@@ -26,6 +26,16 @@ function App() {
   useEffect(() => {
     // Seed data on first load
     seedData();
+    
+    // Initial cart count load
+    updateCartCount();
+    
+    // Listen for cart updates
+    window.addEventListener('cartUpdated', updateCartCount);
+    
+    return () => {
+      window.removeEventListener('cartUpdated', updateCartCount);
+    };
   }, []);
 
   const seedData = async () => {
@@ -36,24 +46,31 @@ function App() {
     }
   };
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      fetchCartCount();
-    }
-  }, []);
-
-  const fetchCartCount = async () => {
+  const updateCartCount = async () => {
     try {
-      const response = await axios.get(`${API}/cart`);
-      const count = response.data.items.reduce(
-        (total, item) => total + item.quantity,
-        0
-      );
-      setCartCount(count);
+      const token = localStorage.getItem("token");
+      
+      if (token) {
+        // Logged in user - fetch from API
+        axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+        const response = await axios.get(`${API}/cart`);
+        const count = response.data.items.reduce(
+          (total, item) => total + item.quantity,
+          0
+        );
+        setCartCount(count);
+      } else {
+        // Guest user - get from localStorage
+        const guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+        const count = guestCart.reduce((total, item) => total + item.quantity, 0);
+        setCartCount(count);
+      }
     } catch (error) {
       console.error("Failed to fetch cart count", error);
+      // Fallback to guest cart
+      const guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+      const count = guestCart.reduce((total, item) => total + item.quantity, 0);
+      setCartCount(count);
     }
   };
 

@@ -26,17 +26,6 @@ export default function Navigation({ cartCount = 0 }) {
     if (user) {
       fetchWishlistCount();
     }
-    
-    // Update cart count from guest cart if not logged in
-    const updateCartCount = () => {
-      const guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
-      const count = guestCart.reduce((total, item) => total + item.quantity, 0);
-      // You can emit a custom event or use a state management solution
-      // For now, we'll just let the parent component handle it
-    };
-    
-    window.addEventListener('storage', updateCartCount);
-    return () => window.removeEventListener('storage', updateCartCount);
   }, [user]);
 
   const fetchWishlistCount = async () => {
@@ -110,6 +99,13 @@ export default function Navigation({ cartCount = 0 }) {
               data-testid="nav-rings-link"
             >
               Rings
+            </Link>
+            <Link
+              to="/products?category=cuffs"
+              className="text-sm font-medium tracking-wide hover:text-primary transition-colors"
+              data-testid="nav-cuffs-link"
+            >
+              Cuffs
             </Link>
             <Link
               to="/gifting"
@@ -209,6 +205,11 @@ export default function Navigation({ cartCount = 0 }) {
                   data-testid="cart-icon-link"
                 >
                   <ShoppingCart className="w-5 h-5" />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  )}
                 </Link>
                 <Link
                   to="/login"

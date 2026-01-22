@@ -73,6 +73,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/gifting" element={<Gifting />} />
           </Routes>
           <Footer />
           <Toaster position="top-center" richColors />

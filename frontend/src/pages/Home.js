@@ -70,7 +70,12 @@ export default function Home() {
     {
       name: "Bracelets",
       image: "https://images.pexels.com/photos/12194299/pexels-photo-12194299.jpeg",
-      span: "col-span-1 md:col-span-6 row-span-1",
+      span: "col-span-1 md:col-span-3 row-span-1",
+    },
+    {
+      name: "Cuffs",
+      image: "https://images.pexels.com/photos/33989223/pexels-photo-33989223.jpeg",
+      span: "col-span-1 md:col-span-3 row-span-1",
     },
   ];
 

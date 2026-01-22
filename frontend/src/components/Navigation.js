@@ -26,6 +26,17 @@ export default function Navigation({ cartCount = 0 }) {
     if (user) {
       fetchWishlistCount();
     }
+    
+    // Update cart count from guest cart if not logged in
+    const updateCartCount = () => {
+      const guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+      const count = guestCart.reduce((total, item) => total + item.quantity, 0);
+      // You can emit a custom event or use a state management solution
+      // For now, we'll just let the parent component handle it
+    };
+    
+    window.addEventListener('storage', updateCartCount);
+    return () => window.removeEventListener('storage', updateCartCount);
   }, [user]);
 
   const fetchWishlistCount = async () => {

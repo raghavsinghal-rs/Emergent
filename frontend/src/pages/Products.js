@@ -56,7 +56,7 @@ export default function Products() {
     setSearchParams(params);
   };
 
-  const categories = ["necklaces", "earrings", "bracelets", "rings"];
+  const categories = ["necklaces", "earrings", "bracelets", "rings", "cuffs"];
 
   const handleAddToCart = async (product) => {
     // Get existing guest cart or create new
@@ -76,6 +76,9 @@ export default function Products() {
     }
     
     localStorage.setItem('guestCart', JSON.stringify(guestCart));
+    
+    // Trigger cart update event
+    window.dispatchEvent(new Event('cartUpdated'));
   };
 
   return (

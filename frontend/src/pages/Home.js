@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { ArrowRight, Star, Instagram } from "lucide-react";
+import { ArrowRight, Star, Instagram, MapPin, Calendar } from "lucide-react";
 import { toast } from "sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -71,6 +71,31 @@ export default function Home() {
     },
   ];
 
+  // Events where Mimosaa was spotted - you can edit these details
+  const events = [
+    {
+      name: "Mumbai Fashion Week 2024",
+      location: "Mumbai, India",
+      date: "March 2024",
+      image: "https://images.pexels.com/photos/33989223/pexels-photo-33989223.jpeg",
+      description: "Showcased our exclusive collection at Mumbai's premier fashion event"
+    },
+    {
+      name: "Delhi Jewellery Expo",
+      location: "Delhi, India",
+      date: "June 2024",
+      image: "https://images.pexels.com/photos/22944863/pexels-photo-22944863.jpeg",
+      description: "Featured designer pieces at one of India's largest jewellery exhibitions"
+    },
+    {
+      name: "Bangalore Design Festival",
+      location: "Bangalore, India",
+      date: "September 2024",
+      image: "https://images.pexels.com/photos/33989229/pexels-photo-33989229.jpeg",
+      description: "Exhibited our latest trendy collection at the design festival"
+    }
+  ];
+
   const instagramImages = [
     "https://images.pexels.com/photos/33989223/pexels-photo-33989223.jpeg",
     "https://images.pexels.com/photos/22944863/pexels-photo-22944863.jpeg",
@@ -81,22 +106,22 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Announcement Bar */}
-      <div className="bg-primary text-white py-3 overflow-hidden fixed top-0 left-0 right-0 z-50">
+      <div className="bg-primary text-white py-3 overflow-hidden fixed top-0 left-0 right-0 z-50 shadow-md">
         <div className="animate-scroll whitespace-nowrap">
-          <span className="inline-block px-8">
+          <span className="inline-block px-8 text-sm font-medium">
             ✨ Free Shipping on All Orders | Extra 5% Off on Prepaid Orders | Shop Now & Save Big!
           </span>
-          <span className="inline-block px-8">
+          <span className="inline-block px-8 text-sm font-medium">
             ✨ Free Shipping on All Orders | Extra 5% Off on Prepaid Orders | Shop Now & Save Big!
           </span>
-          <span className="inline-block px-8">
+          <span className="inline-block px-8 text-sm font-medium">
             ✨ Free Shipping on All Orders | Extra 5% Off on Prepaid Orders | Shop Now & Save Big!
           </span>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden mt-12" data-testid="hero-section">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden mt-32" data-testid="hero-section">
         <div className="absolute inset-0">
           <img
             src="https://images.pexels.com/photos/33989223/pexels-photo-33989223.jpeg"
@@ -273,6 +298,58 @@ export default function Home() {
           >
             View All Products
           </Link>
+        </div>
+      </section>
+
+      {/* Mimosaa is Spotted At Section */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" data-testid="events-section">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <h2 className="font-serif text-4xl md:text-5xl font-normal tracking-tight mb-4">
+            Mimosaa is Spotted At
+          </h2>
+          <p className="text-base leading-relaxed text-gray-600 max-w-2xl mx-auto">
+            Showcasing elegance at premier events across India
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {events.map((event, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-hover transition-shadow"
+              data-testid={`event-${index}`}
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={event.image}
+                  alt={event.name}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-2xl font-normal mb-3">{event.name}</h3>
+                <div className="flex items-center text-sm text-gray-600 mb-2">
+                  <MapPin className="w-4 h-4 mr-2 text-primary" />
+                  <span>{event.location}</span>
+                </div>
+                <div className="flex items-center text-sm text-gray-600 mb-4">
+                  <Calendar className="w-4 h-4 mr-2 text-primary" />
+                  <span>{event.date}</span>
+                </div>
+                <p className="text-gray-600 leading-relaxed">{event.description}</p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
 

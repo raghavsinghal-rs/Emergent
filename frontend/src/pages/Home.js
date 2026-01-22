@@ -28,6 +28,26 @@ export default function Home() {
     }
   };
 
+  const handleAddToCart = async (product) => {
+    // Get existing guest cart or create new
+    let guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+    
+    // Check if product already in cart
+    const existingIndex = guestCart.findIndex(item => item.product.id === product.id);
+    
+    if (existingIndex > -1) {
+      // Increase quantity
+      guestCart[existingIndex].quantity += 1;
+      toast.success('Quantity updated in cart!');
+    } else {
+      // Add new item
+      guestCart.push({ product, quantity: 1 });
+      toast.success('Added to cart!');
+    }
+    
+    localStorage.setItem('guestCart', JSON.stringify(guestCart));
+  };
+
   const categories = [
     {
       name: "Necklaces",
@@ -60,8 +80,23 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      {/* Announcement Bar */}
+      <div className="bg-primary text-white py-3 overflow-hidden fixed top-0 left-0 right-0 z-50">
+        <div className="animate-scroll whitespace-nowrap">
+          <span className="inline-block px-8">
+            ✨ Free Shipping on All Orders | Extra 5% Off on Prepaid Orders | Shop Now & Save Big!
+          </span>
+          <span className="inline-block px-8">
+            ✨ Free Shipping on All Orders | Extra 5% Off on Prepaid Orders | Shop Now & Save Big!
+          </span>
+          <span className="inline-block px-8">
+            ✨ Free Shipping on All Orders | Extra 5% Off on Prepaid Orders | Shop Now & Save Big!
+          </span>
+        </div>
+      </div>
+
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden mt-12" data-testid="hero-section">
         <div className="absolute inset-0">
           <img
             src="https://images.pexels.com/photos/33989223/pexels-photo-33989223.jpeg"
@@ -216,23 +251,9 @@ export default function Home() {
                     Buy Now
                   </button>
                   <button
-                    onClick={async (e) => {
+                    onClick={(e) => {
                       e.preventDefault();
-                      const token = localStorage.getItem('token');
-                      if (!token) {
-                        toast.error('Please login to add to cart');
-                        navigate('/login');
-                        return;
-                      }
-                      try {
-                        await axios.post(`${API}/cart`, {
-                          product_id: product.id,
-                          quantity: 1,
-                        });
-                        toast.success('Added to cart!');
-                      } catch (error) {
-                        toast.error('Failed to add to cart');
-                      }
+                      handleAddToCart(product);
                     }}
                     className="flex-1 py-2 px-3 rounded-lg border border-primary text-primary text-sm font-medium hover:bg-primary/5 transition-colors"
                   >

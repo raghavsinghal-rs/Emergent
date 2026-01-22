@@ -53,6 +53,11 @@ export default function Footer() {
                   Rings
                 </Link>
               </li>
+              <li>
+                <Link to="/products?category=cuffs" className="text-sm text-gray-400 hover:text-white transition-colors">
+                  Cuffs
+                </Link>
+              </li>
             </ul>
           </div>
 
